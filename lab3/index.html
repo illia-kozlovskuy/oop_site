@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="uk">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Лабораторна робота №3 — ООП</title>
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <span class="brand">ООП · лабораторні</span>
+      <nav>
+        <a href="../index.html" class="">Головна</a
+        ><a href="../lab1/index.html" class="">Лаб 1</a
+        ><a href="../lab2/index.html" class="">Лаб 2</a
+        ><a href="../lab3/index.html" class="active">Лаб 3</a
+        ><a href="../lab4/index.html" class="">Лаб 4</a
+        ><a href="../lab5/index.html" class="">Лаб 5</a
+        ><a href="../lab6/index.html" class="">Лаб 6</a>
+      </nav>
+    </header>
+    <main class="container">
+      <section class="hero">
+        <div class="badges">
+          <span class="badge">Лабораторна робота №3</span>
+        </div>
+        <h1>Розробка інтерфейсу користувача</h1>
+        <p>
+          Запрограмувати графічний інтерфейс користувача (Toolbar, позначки в
+          меню) в об&#x27;єктно-орієнтованому стилі.
+        </p>
+      </section>
+      <div class="tabs">
+        <button class="active" data-tab="t-app">Програма</button
+        ><button data-tab="t-var">Завдання і варіант</button>
+        <button data-tab="t-diag">Діаграма</button
+        ><button data-tab="t-code">Код</button>
+      </div>
+      <section class="tab active" id="t-app">
+        <p class="note">
+          Виберіть інструмент на панелі або в меню «Об&#x27;єкти»; наведіть мишу
+          на кнопку, щоб побачити підказку.
+        </p>
+        <div class="appwin" id="app">
+          <div class="titlebar"><span class="t">Lab3</span></div>
+          <div class="menubar"></div>
+          <div class="toolbar"></div>
+          <canvas class="client" width="820" height="460"></canvas>
+        </div>
+      </section>
+      <section class="tab" id="t-var">
+        <div class="panel">
+          <h3>Варіант завдання</h3>
+          <table class="var">
+            <tr>
+              <th>Параметр</th>
+              <th>Обчислення</th>
+              <th>Значення</th>
+            </tr>
+            <tr>
+              <td>Ж</td>
+              <td>15 + 1</td>
+              <td>16</td>
+            </tr>
+            <tr>
+              <td>Масив вказівників Shape</td>
+              <td>16 mod 3 = 1</td>
+              <td>статичний масив, N = 16 + 100 = 116</td>
+            </tr>
+            <tr>
+              <td>«Гумовий» слід</td>
+              <td>16 mod 4 = 0</td>
+              <td>суцільна лінія чорного кольору</td>
+            </tr>
+            <tr>
+              <td>Увід прямокутника</td>
+              <td>16 mod 2 = 0</td>
+              <td>по двом протилежним кутам</td>
+            </tr>
+            <tr>
+              <td>Відображення прямокутника</td>
+              <td>16 mod 5 = 1; 16 mod 6 = 4</td>
+              <td>чорний контур, помаранчеве заповнення</td>
+            </tr>
+            <tr>
+              <td>Увід еліпса</td>
+              <td>16 mod 2 = 0</td>
+              <td>від центру до одного з кутів</td>
+            </tr>
+            <tr>
+              <td>Відображення еліпса</td>
+              <td>16 mod 5 = 1</td>
+              <td>чорний контур з білим заповненням</td>
+            </tr>
+            <tr>
+              <td>Позначка поточного типу</td>
+              <td>16 mod 2 = 0</td>
+              <td>у меню (перед показом меню — аналог OnInitMenuPopup)</td>
+            </tr>
+          </table>
+        </div>
+        <div class="panel">
+          <h3>Основні вимоги та як їх виконано</h3>
+          <ul class="tight">
+            <li>
+              Toolbar з кнопками-іконками, що дублюють пункти меню
+              «Об&#x27;єкти», з підказками (tooltips).
+            </li>
+            <li>
+              Усі обробники повідомлень — методи класів (MainWindow, MyToolbar,
+              CanvasWindow).
+            </li>
+          </ul>
+        </div>
+      </section>
+      <section class="tab" id="t-diag">
+        <div class="panel">
+          <h3>Діаграма класів</h3>
+          <img
+            src="../img/lab3.svg"
+            alt="Діаграма"
+            style="
+              max-width: 100%;
+              background: #fff;
+              border-radius: 8px;
+              padding: 10px;
+            "
+          />
+        </div>
+      </section>
+      <section class="tab" id="t-code">
+        <div class="codefile">
+          <div class="fname">lab3/shape.js</div>
+          <pre>
+class Shape {
+  _x1 = 0; _y1 = 0; _x2 = 0; _y2 = 0;
+
+  constructor() {
+    if (new.target === Shape) throw new TypeError(&#x27;Shape — абстрактний клас&#x27;);
+  }
+  Set(x1, y1, x2, y2) { this._x1 = x1; this._y1 = y1; this._x2 = x2; this._y2 = y2; }
+  Show(ctx) { throw new Error(&#x27;Show() — чисто віртуальний метод&#x27;); }
+}
+
+class PointShape extends Shape {
+  Show(ctx) {
+    ctx.fillStyle = &#x27;#000&#x27;;
+    ctx.fillRect(this._x1 - 1, this._y1 - 1, 3, 3);
+  }
+}
+
+class LineShape extends Shape {
+  Show(ctx) {
+    ctx.strokeStyle = &#x27;#000&#x27;; ctx.lineWidth = 1; ctx.setLineDash([]);
+    ctx.beginPath(); ctx.moveTo(this._x1 + .5, this._y1 + .5); ctx.lineTo(this._x2 + .5, this._y2 + .5); ctx.stroke();
+  }
+}
+
+class RectShape extends Shape {
+  Show(ctx) {
+    const x = Math.min(this._x1, this._x2), y = Math.min(this._y1, this._y2);
+    const w = Math.abs(this._x2 - this._x1), h = Math.abs(this._y2 - this._y1);
+    ctx.fillStyle = &#x27;#ffa500&#x27;; ctx.fillRect(x, y, w, h);
+    ctx.strokeStyle = &#x27;#000&#x27;; ctx.lineWidth = 1; ctx.setLineDash([]); ctx.strokeRect(x + .5, y + .5, w, h);
+  }
+}
+
+class EllipseShape extends Shape {
+  Show(ctx) {
+    const cx = (this._x1 + this._x2) / 2, cy = (this._y1 + this._y2) / 2;
+    const rx = Math.abs(this._x2 - this._x1) / 2, ry = Math.abs(this._y2 - this._y1) / 2;
+    ctx.strokeStyle = &#x27;#000&#x27;; ctx.lineWidth = 1; ctx.setLineDash([]);
+    ctx.beginPath(); ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
+    ctx.fillStyle = &#x27;#fff&#x27;; ctx.fill(); ctx.stroke();
+  }
+}
+</pre
+          >
+        </div>
+        <div class="codefile">
+          <div class="fname">lab3/editor.js</div>
+          <pre>
+class Editor {
+  constructor() {
+    if (new.target === Editor) throw new TypeError(&#x27;Editor — абстрактний клас&#x27;);
+  }
+  OnLBdown(wnd, x, y) { throw new Error(&#x27;абстрактний метод&#x27;); }
+  OnLBup(wnd, x, y) { throw new Error(&#x27;абстрактний метод&#x27;); }
+  OnMouseMove(wnd, x, y) { throw new Error(&#x27;абстрактний метод&#x27;); }
+  OnPaint(wnd, ctx) { throw new Error(&#x27;абстрактний метод&#x27;); }
+}
+</pre
+          >
+        </div>
+        <div class="codefile">
+          <div class="fname">lab3/shape_editor.js</div>
+          <pre>
+const MAX_SHAPES = 116;
+
+class ShapeEditor extends Editor {
+  _store;
+  _drawing = false;
+  _sx = 0; _sy = 0; _cx = 0; _cy = 0;
+
+  constructor(store) {
+    super();
+    if (new.target === ShapeEditor) throw new TypeError(&#x27;ShapeEditor — абстрактний клас&#x27;);
+    this._store = store;
+  }
+
+  _AddShape(s) {
+    if (this._store.count &lt; MAX_SHAPES) this._store.pcshape[this._store.count++] = s;
+  }
+
+  OnLBdown(wnd, x, y) { this._drawing = true; this._sx = this._cx = x; this._sy = this._cy = y; }
+  OnMouseMove(wnd, x, y) { if (!this._drawing) return; this._cx = x; this._cy = y; wnd.Invalidate(); }
+
+  OnPaint(wnd, ctx) {
+    for (let i = 0; i &lt; this._store.count; i++) this._store.pcshape[i].Show(ctx);
+    if (this._drawing) {
+      ctx.strokeStyle = &#x27;#000&#x27;; ctx.lineWidth = 1; ctx.setLineDash([]);
+      this._ShowRubber(ctx);
+      ctx.setLineDash([]);
+    }
+  }
+  _ShowRubber(ctx) {}
+}
+
+class PointEditor extends ShapeEditor {
+  OnLBup(wnd, x, y) {
+    if (!this._drawing) return;
+    this._drawing = false;
+    const s = new PointShape(); s.Set(x, y, x, y); this._AddShape(s); wnd.Invalidate();
+  }
+}
+
+class LineEditor extends ShapeEditor {
+  _ShowRubber(ctx) {
+    ctx.beginPath(); ctx.moveTo(this._sx + .5, this._sy + .5); ctx.lineTo(this._cx + .5, this._cy + .5); ctx.stroke();
+  }
+  OnLBup(wnd, x, y) {
+    if (!this._drawing) return;
+    this._drawing = false;
+    const s = new LineShape(); s.Set(this._sx, this._sy, x, y); this._AddShape(s); wnd.Invalidate();
+  }
+}
+
+class RectEditor extends ShapeEditor {
+  _ShowRubber(ctx) {
+    ctx.strokeRect(Math.min(this._sx, this._cx) + .5, Math.min(this._sy, this._cy) + .5,
+      Math.abs(this._cx - this._sx), Math.abs(this._cy - this._sy));
+  }
+  OnLBup(wnd, x, y) {
+    if (!this._drawing) return;
+    this._drawing = false;
+    const s = new RectShape(); s.Set(this._sx, this._sy, x, y); this._AddShape(s); wnd.Invalidate();
+  }
+}
+
+class EllipseEditor extends ShapeEditor {
+  _ShowRubber(ctx) {
+    ctx.beginPath();
+    ctx.ellipse(this._sx, this._sy, Math.abs(this._cx - this._sx), Math.abs(this._cy - this._sy), 0, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+  OnLBup(wnd, x, y) {
+    if (!this._drawing) return;
+    this._drawing = false;
+    const s = new EllipseShape(); s.Set(2 * this._sx - x, 2 * this._sy - y, x, y); this._AddShape(s); wnd.Invalidate();
+  }
+}
+
+class ShapeObjectsEditor {
+  #store = { pcshape: new Array(MAX_SHAPES).fill(null), count: 0 };
+  #pse = null;
+
+  StartPointEditor()   { this.#pse = new PointEditor(this.#store); }
+  StartLineEditor()    { this.#pse = new LineEditor(this.#store); }
+  StartRectEditor()    { this.#pse = new RectEditor(this.#store); }
+  StartEllipseEditor() { this.#pse = new EllipseEditor(this.#store); }
+
+  OnLBdown(wnd, x, y)    { this.#pse &amp;&amp; this.#pse.OnLBdown(wnd, x, y); }
+  OnLBup(wnd, x, y)      { this.#pse &amp;&amp; this.#pse.OnLBup(wnd, x, y); }
+  OnMouseMove(wnd, x, y) { this.#pse &amp;&amp; this.#pse.OnMouseMove(wnd, x, y); }
+  OnPaint(wnd, ctx) {
+    if (this.#pse) this.#pse.OnPaint(wnd, ctx);
+    else for (let i = 0; i &lt; this.#store.count; i++) this.#store.pcshape[i].Show(ctx);
+  }
+}
+</pre
+          >
+        </div>
+        <div class="codefile">
+          <div class="fname">lab3/toolbar.js</div>
+          <pre>
+class MyToolbar {
+  #bar; #buttons = new Map(); #onCommand;
+
+  constructor(el, onCommand) { this.#bar = el; this.#onCommand = onCommand; }
+
+  AddButton(id, iconSvg, tooltip) {
+    const b = document.createElement(&#x27;button&#x27;);
+    b.innerHTML = iconSvg;
+    Tooltip.attach(b, tooltip);
+    b.addEventListener(&#x27;click&#x27;, () =&gt; this.#OnToolClick(id));
+    this.#bar.appendChild(b);
+    this.#buttons.set(id, b);
+  }
+
+  #OnToolClick(id) { this.#onCommand(id); }
+
+  OnSelect(id) { for (const [k, b] of this.#buttons) b.classList.toggle(&#x27;pressed&#x27;, k === id); }
+}
+</pre
+          >
+        </div>
+        <div class="codefile">
+          <div class="fname">lab3/lab3.js</div>
+          <pre>
+const IDM = { POINT: 1, LINE: 2, RECT: 3, ELLIPSE: 4 };
+const ED = new ShapeObjectsEditor();
+
+class MainWindow {
+  #objects; #toolbar; #currentType = 0;
+
+  constructor(root) {
+    new CanvasWindow(root.querySelector(&#x27;canvas&#x27;), () =&gt; ED);
+    const menu = new MenuBar(root.querySelector(&#x27;.menubar&#x27;));
+    menu.addMenu(&#x27;Файл&#x27;, [{ text: &#x27;Вихід&#x27;, action: () =&gt; location.href = &#x27;../index.html&#x27; }]);
+    this.#objects = menu.addMenu(&quot;Об&#x27;єкти&quot;, [
+      { id: IDM.POINT,   text: &#x27;Крапка&#x27;,      action: () =&gt; this.#OnCommand(IDM.POINT) },
+      { id: IDM.LINE,    text: &#x27;Лінія&#x27;,       action: () =&gt; this.#OnCommand(IDM.LINE) },
+      { id: IDM.RECT,    text: &#x27;Прямокутник&#x27;, action: () =&gt; this.#OnCommand(IDM.RECT) },
+      { id: IDM.ELLIPSE, text: &#x27;Еліпс&#x27;,       action: () =&gt; this.#OnCommand(IDM.ELLIPSE) },
+    ], () =&gt; this.#OnInitMenuPopup());
+    menu.addMenu(&#x27;Довідка&#x27;, [{ text: &#x27;Про програму&#x27;, action: () =&gt; alert(&#x27;Лабораторна робота №3\nКозловський Ілля, ІМ-54, Ж = 16&#x27;) }]);
+
+    this.#toolbar = new MyToolbar(root.querySelector(&#x27;.toolbar&#x27;), (id) =&gt; this.#OnCommand(id));
+    this.#toolbar.AddButton(IDM.POINT, ICONS.point, &#x27;Крапка&#x27;);
+    this.#toolbar.AddButton(IDM.LINE, ICONS.line, &#x27;Лінія&#x27;);
+    this.#toolbar.AddButton(IDM.RECT, ICONS.rect, &#x27;Прямокутник&#x27;);
+    this.#toolbar.AddButton(IDM.ELLIPSE, ICONS.ellipse, &#x27;Еліпс&#x27;);
+  }
+
+  #OnCommand(id) {
+    switch (id) {
+      case IDM.POINT:   ED.StartPointEditor();   break;
+      case IDM.LINE:    ED.StartLineEditor();    break;
+      case IDM.RECT:    ED.StartRectEditor();    break;
+      case IDM.ELLIPSE: ED.StartEllipseEditor(); break;
+      default: return;
+    }
+    this.#currentType = id;
+    this.#toolbar.OnSelect(id);
+  }
+
+  #OnInitMenuPopup() {
+    for (const id of Object.values(IDM)) this.#objects.setChecked(id, id === this.#currentType);
+  }
+}
+
+new MainWindow(document.getElementById(&#x27;app&#x27;));
+</pre
+          >
+        </div>
+      </section>
+    </main>
+    <script src="../common/ui.js"></script>
+    <script src="../common/icons.js"></script>
+    <script src="../common/canvaswnd.js"></script>
+    <script src="../lab3/shape.js"></script>
+    <script src="../lab3/editor.js"></script>
+    <script src="../lab3/shape_editor.js"></script>
+    <script src="../lab3/toolbar.js"></script>
+    <script src="../lab3/lab3.js"></script>
+  </body>
+</html>

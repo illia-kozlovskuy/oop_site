@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="uk">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Лабораторна робота №6 — ООП</title>
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <span class="brand">ООП · лабораторні</span>
+      <nav>
+        <a href="../index.html" class="">Головна</a
+        ><a href="../lab1/index.html" class="">Лаб 1</a
+        ><a href="../lab2/index.html" class="">Лаб 2</a
+        ><a href="../lab3/index.html" class="">Лаб 3</a
+        ><a href="../lab4/index.html" class="">Лаб 4</a
+        ><a href="../lab5/index.html" class="">Лаб 5</a
+        ><a href="../lab6/index.html" class="active">Лаб 6</a>
+      </nav>
+    </header>
+    <main class="container">
+      <section class="hero">
+        <div class="badges">
+          <span class="badge">Лабораторна робота №6</span>
+        </div>
+        <h1>
+          Побудування програмної системи з множини об&#x27;єктів, керованих
+          повідомленнями
+        </h1>
+        <p>
+          Запрограмувати взаємодію незалежно працюючих програмних компонентів за
+          допомогою обміну повідомленнями.
+        </p>
+      </section>
+      <div class="tabs">
+        <button class="active" data-tab="t-app">Програма</button
+        ><button data-tab="t-var">Завдання і варіант</button>
+        <button data-tab="t-diag">Діаграма</button
+        ><button data-tab="t-code">Код</button>
+      </div>
+      <section class="tab active" id="t-app">
+        <p class="note">
+          Меню «Робота» → «Виконати...», введіть параметри і натисніть
+          «Виконати». Якщо браузер блокує спливаючі вікна — дозвольте їх для
+          цієї сторінки.
+        </p>
+        <div class="appwin" id="app">
+          <div class="titlebar"><span class="t">Lab6</span></div>
+          <div class="menubar"></div>
+          <div
+            class="log"
+            style="
+              background: #fff;
+              width: 640px;
+              max-width: 100%;
+              height: 320px;
+              overflow: auto;
+              font: 13px Consolas, monospace;
+              padding: 8px;
+            "
+          ></div>
+        </div>
+      </section>
+      <section class="tab" id="t-var">
+        <div class="panel">
+          <h3>Варіант завдання</h3>
+          <table class="var">
+            <tr>
+              <th>Параметр</th>
+              <th>Обчислення</th>
+              <th>Значення</th>
+            </tr>
+            <tr>
+              <td>Варіант</td>
+              <td>15 mod 4 = 3</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Lab6</td>
+              <td>—</td>
+              <td>
+                користувач вводить n, Min, Max у діалозі; програма викликає
+                Object2, Object3 і забезпечує обмін повідомленнями
+              </td>
+            </tr>
+            <tr>
+              <td>Object2</td>
+              <td>—</td>
+              <td>
+                вектор n дробових чисел у діапазоні Min–Max; показ у кількох
+                стовпчиках і рядках; запис у буфер обміну (текст)
+              </td>
+            </tr>
+            <tr>
+              <td>Object3</td>
+              <td>—</td>
+              <td>
+                читає буфер обміну; графік y = f(x), y — значення, x — індекси;
+                осі з підписами
+              </td>
+            </tr>
+          </table>
+        </div>
+        <div class="panel">
+          <h3>Основні вимоги та як їх виконано</h3>
+          <ul class="tight">
+            <li>
+              Lab6, Object2 та Object3 — три окремі сторінки у власних вікнах
+              браузера; Lab6 відкриває їх сам (window.open) і обмінюється з ними
+              повідомленнями (postMessage) — браузерний аналог SendMessage /
+              WM_COPYDATA.
+            </li>
+            <li>
+              Якщо Object2/Object3 вже відкриті, Lab6 знаходить їх за назвою
+              вікна і перевіряє командою PING. При закритті Lab6 обидва вікна
+              закриваються командою QUIT.
+            </li>
+            <li>
+              Масив передається через буфер обміну; якщо браузер не дає доступу
+              до нього, дані передаються в повідомленні (це видно в журналі).
+            </li>
+          </ul>
+        </div>
+      </section>
+      <section class="tab" id="t-diag">
+        <div class="panel">
+          <h3>Схема послідовності надсилання-обробки повідомлень</h3>
+          <img
+            src="../img/lab6.svg"
+            alt="Діаграма"
+            style="
+              max-width: 100%;
+              background: #fff;
+              border-radius: 8px;
+              padding: 10px;
+            "
+          />
+        </div>
+      </section>
+      <section class="tab" id="t-code">
+        <div class="codefile">
+          <div class="fname">lab6/protocol.js</div>
+          <pre>
+const Protocol = Object.freeze({
+  Object2Name: &#x27;KozlovskyiLab6_Object2&#x27;,
+  Object3Name: &#x27;KozlovskyiLab6_Object3&#x27;,
+  PING: &#x27;PING&#x27;, PONG: &#x27;PONG&#x27;, READY: &#x27;READY&#x27;,
+  GENERATE: &#x27;GENERATE&#x27;, PLOT: &#x27;PLOT&#x27;, QUIT: &#x27;QUIT&#x27;, DONE: &#x27;DONE&#x27;, ERROR: &#x27;ERROR&#x27;,
+});
+
+class MessageServer {
+  #handler;
+  constructor(handler) {
+    this.#handler = handler;
+    window.addEventListener(&#x27;message&#x27;, async (e) =&gt; {
+      const msg = e.data; if (!msg || !msg.cmd) return;
+      const reply = await this.#handler(msg);
+      if (reply &amp;&amp; e.source) e.source.postMessage(reply, &#x27;*&#x27;);
+    });
+    if (window.opener) window.opener.postMessage({ cmd: Protocol.READY, from: document.title }, &#x27;*&#x27;);
+  }
+}
+</pre
+          >
+        </div>
+        <div class="codefile">
+          <div class="fname">lab6/manager.js</div>
+          <pre>
+class Manager {
+  #log; #params = null; #windows = {};
+
+  constructor(log) {
+    this.#log = log;
+    window.addEventListener(&#x27;message&#x27;, (e) =&gt; this.#OnMessage(e.data));
+  }
+
+  Run(params) {
+    this.#params = params;
+    this.#log(`Початок сеансу: n = ${params.n}, Min = ${params.min}, Max = ${params.max}`);
+    const x = window.screenX + window.outerWidth + 10, y = window.screenY;
+    this.#Ensure(&#x27;Object2&#x27;, Protocol.Object2Name, &#x27;object2.html&#x27;, `left=${x},top=${y},width=560,height=300`);
+    this.#Ensure(&#x27;Object3&#x27;, Protocol.Object3Name, &#x27;object3.html&#x27;, `left=${x},top=${y + 340},width=560,height=380`);
+  }
+
+  #Ensure(name, winName, url, features) {
+    const w = window.open(&#x27;&#x27;, winName, features);
+    if (!w) { this.#log(name + &#x27;: браузер заблокував вікно — дозвольте спливаючі вікна для цієї сторінки&#x27;); return; }
+    const rec = { w, ready: false, url };
+    this.#windows[name] = rec;
+    w.postMessage({ cmd: Protocol.PING }, &#x27;*&#x27;);
+    setTimeout(() =&gt; {
+      if (rec.ready) return;
+      this.#log(name + &#x27;: програму запущено, очікуємо готовності...&#x27;);
+      w.location.href = url;
+    }, 300);
+  }
+
+  #Send(name, msg) {
+    this.#log(`Lab6 → ${name}: ${msg.cmd}${msg.n !== undefined ? ` ${msg.n} ${msg.min} ${msg.max}` : &#x27;&#x27;}`);
+    this.#windows[name].w.postMessage(msg, &#x27;*&#x27;);
+  }
+
+  #OnMessage(msg) {
+    if (!msg || !msg.cmd || !msg.from &amp;&amp; msg.cmd !== Protocol.READY) return;
+    const name = (msg.from || &#x27;&#x27;).includes(&#x27;Object2&#x27;) ? &#x27;Object2&#x27; : (msg.from || &#x27;&#x27;).includes(&#x27;Object3&#x27;) ? &#x27;Object3&#x27; : null;
+    if (!name || !this.#windows[name]) return;
+    this.#log(`${name} → Lab6: ${msg.cmd}${msg.of ? &#x27; &#x27; + msg.of : &#x27;&#x27;}${msg.n !== undefined ? &#x27; &#x27; + msg.n : &#x27;&#x27;}`);
+    const rec = this.#windows[name];
+    if (msg.cmd === Protocol.PONG || msg.cmd === Protocol.READY) {
+      if (msg.cmd === Protocol.PONG &amp;&amp; !rec.ready) this.#log(name + &#x27;: програма вже працює&#x27;);
+      rec.ready = true;
+      if (this.#windows.Object2?.ready &amp;&amp; this.#windows.Object3?.ready &amp;&amp; this.#params) {
+        const p = this.#params; this.#params = null;
+        this.#Send(&#x27;Object2&#x27;, { cmd: Protocol.GENERATE, n: p.n, min: p.min, max: p.max });
+      }
+    } else if (msg.cmd === Protocol.DONE &amp;&amp; msg.of === Protocol.GENERATE) {
+      if (!msg.clipboard) this.#log(&#x27;Буфер обміну недоступний у браузері — дані передаються в повідомленні&#x27;);
+      this.#Send(&#x27;Object3&#x27;, { cmd: Protocol.PLOT, text: msg.clipboard ? undefined : msg.text });
+    } else if (msg.cmd === Protocol.DONE &amp;&amp; msg.of === Protocol.PLOT) {
+      this.#log(&#x27;Сеанс завершено успішно&#x27;);
+    }
+  }
+
+  Shutdown() {
+    for (const name of [&#x27;Object2&#x27;, &#x27;Object3&#x27;]) {
+      const w = this.#windows[name]?.w || window.open(&#x27;&#x27;, name === &#x27;Object2&#x27; ? Protocol.Object2Name : Protocol.Object3Name);
+      try { w &amp;&amp; w.postMessage({ cmd: Protocol.QUIT }, &#x27;*&#x27;); } catch { }
+    }
+  }
+}
+</pre
+          >
+        </div>
+        <div class="codefile">
+          <div class="fname">lab6/params_dialog.js</div>
+          <pre>
+const AskVectorParams = (() =&gt; {
+  return function AskVectorParams(defaults, onOk) {
+    const dlg = document.createElement(&#x27;dialog&#x27;);
+    dlg.className = &#x27;wdlg&#x27;;
+    dlg.innerHTML =
+      &#x27;&lt;div class=&quot;dtitle&quot;&gt;Параметри вектора&lt;/div&gt;&lt;div class=&quot;dbody&quot;&gt;&#x27; +
+      `&lt;label&gt;Кількість елементів n:&lt;/label&gt;&lt;input type=&quot;number&quot; min=&quot;1&quot; max=&quot;1000&quot; value=&quot;${defaults.n}&quot;&gt;` +
+      `&lt;label&gt;Min:&lt;/label&gt;&lt;input type=&quot;number&quot; step=&quot;0.01&quot; value=&quot;${defaults.min}&quot;&gt;` +
+      `&lt;label&gt;Max:&lt;/label&gt;&lt;input type=&quot;number&quot; step=&quot;0.01&quot; value=&quot;${defaults.max}&quot;&gt;&lt;/div&gt;` +
+      &#x27;&lt;div class=&quot;dbtns&quot;&gt;&lt;button class=&quot;def&quot;&gt;Виконати&lt;/button&gt;&lt;button&gt;Відміна&lt;/button&gt;&lt;/div&gt;&#x27;;
+    const [n, mn, mx] = dlg.querySelectorAll(&#x27;input&#x27;);
+    const [ok, cancel] = dlg.querySelectorAll(&#x27;button&#x27;);
+    const close = () =&gt; { dlg.close(); dlg.remove(); };
+    ok.onclick = () =&gt; {
+      const p = { n: parseInt(n.value, 10), min: parseFloat(mn.value), max: parseFloat(mx.value) };
+      if (!(p.n &gt;= 1 &amp;&amp; p.n &lt;= 1000)) { alert(&#x27;n має бути від 1 до 1000&#x27;); return; }
+      if (!(p.min &lt;= p.max)) { alert(&#x27;Min не може бути більшим за Max&#x27;); return; }
+      close(); onOk(p);
+    };
+    cancel.onclick = close;
+    document.body.appendChild(dlg); dlg.showModal();
+  };
+})();
+</pre
+          >
+        </div>
+        <div class="codefile">
+          <div class="fname">lab6/lab6.js</div>
+          <pre>
+class MainWindow {
+  #list; #manager; #params = { n: 20, min: -10, max: 50 };
+
+  constructor(root) {
+    this.#list = root.querySelector(&#x27;.log&#x27;);
+    const menu = new MenuBar(root.querySelector(&#x27;.menubar&#x27;));
+    menu.addMenu(&#x27;Файл&#x27;, [{ text: &#x27;Вихід&#x27;, action: () =&gt; { this.#manager.Shutdown(); location.href = &#x27;../index.html&#x27;; } }]);
+    menu.addMenu(&#x27;Робота&#x27;, [{ text: &#x27;Виконати...&#x27;, action: () =&gt; this.#OnRun() }]);
+    menu.addMenu(&#x27;Довідка&#x27;, [{ text: &#x27;Про програму&#x27;, action: () =&gt; alert(&#x27;Лабораторна робота №6\nКозловський Ілля, ІМ-54, варіант 15&#x27;) }]);
+    this.#manager = new Manager((s) =&gt; this.#Log(s));
+    window.addEventListener(&#x27;pagehide&#x27;, () =&gt; this.#manager.Shutdown());
+  }
+
+  #Log(s) {
+    const li = document.createElement(&#x27;div&#x27;);
+    li.textContent = new Date().toLocaleTimeString(&#x27;uk-UA&#x27;) + &#x27;  &#x27; + s;
+    this.#list.appendChild(li); this.#list.scrollTop = this.#list.scrollHeight;
+  }
+
+  #OnRun() { AskVectorParams(this.#params, (p) =&gt; { this.#params = p; this.#manager.Run(p); }); }
+}
+
+new MainWindow(document.getElementById(&#x27;app&#x27;));
+</pre
+          >
+        </div>
+        <div class="codefile">
+          <div class="fname">lab6/object2.html</div>
+          <pre>
+&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;uk&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;title&gt;Object2 — вектор&lt;/title&gt;
+&lt;style&gt;body{margin:0;font:13px Consolas,monospace;background:#fff;color:#111}.hdr{padding:10px 12px;font-weight:bold}.cols{display:flex;gap:28px;padding:0 12px}#out:empty::before{content:&quot;Очікування команди від Lab6...&quot;;display:block;padding:20px;font-family:sans-serif;color:#555}&lt;/style&gt;
+&lt;/head&gt;&lt;body&gt;&lt;div id=&quot;out&quot;&gt;&lt;/div&gt;
+&lt;script src=&quot;protocol.js&quot;&gt;&lt;/script&gt;&lt;script src=&quot;object2.js&quot;&gt;&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;
+</pre
+          >
+        </div>
+        <div class="codefile">
+          <div class="fname">lab6/object2.js</div>
+          <pre>
+class VectorWindow {
+  #values = []; #min = 0; #max = 0; #out;
+
+  constructor() {
+    this.#out = document.getElementById(&#x27;out&#x27;);
+    new MessageServer((msg) =&gt; this.#OnMessage(msg));
+  }
+
+  async #OnMessage(msg) {
+    switch (msg.cmd) {
+      case Protocol.PING: return { cmd: Protocol.PONG, from: &#x27;Object2&#x27; };
+      case Protocol.GENERATE: {
+        const { n, min, max } = msg;
+        if (!(n &gt; 0) || min &gt; max) return { cmd: Protocol.ERROR, from: &#x27;Object2&#x27;, text: &#x27;bad-params&#x27; };
+        this.#Generate(n, min, max);
+        this.#Paint();
+        const text = this.#ToText();
+        const viaClipboard = await this.#CopyToClipboard(text);
+        return { cmd: Protocol.DONE, of: Protocol.GENERATE, from: &#x27;Object2&#x27;, n, clipboard: viaClipboard, text: viaClipboard ? undefined : text };
+      }
+      case Protocol.QUIT: window.close(); return null;
+    }
+    return { cmd: Protocol.ERROR, from: &#x27;Object2&#x27;, text: &#x27;unknown-command&#x27; };
+  }
+
+  #Generate(n, min, max) {
+    this.#min = min; this.#max = max;
+    this.#values = Array.from({ length: n }, () =&gt; min + (max - min) * Math.random());
+  }
+
+  #ToText() { return this.#values.length + &#x27;\n&#x27; + this.#values.map((v) =&gt; v.toFixed(6)).join(&#x27;\n&#x27;) + &#x27;\n&#x27;; }
+
+  async #CopyToClipboard(text) {
+    try { await navigator.clipboard.writeText(text); return true; } catch { return false; }
+  }
+
+  #Paint() {
+    const cols = 4, rows = Math.ceil(this.#values.length / cols);
+    let html = `&lt;div class=&quot;hdr&quot;&gt;n = ${this.#values.length}, Min = ${this.#min}, Max = ${this.#max}&lt;/div&gt;&lt;div class=&quot;cols&quot;&gt;`;
+    for (let c = 0; c &lt; cols; c++) {
+      html += &#x27;&lt;div&gt;&#x27;;
+      for (let r = 0; r &lt; rows; r++) {
+        const i = c * rows + r; if (i &gt;= this.#values.length) break;
+        html += `&lt;div&gt;[${String(i).padStart(2, &#x27; &#x27;)}] ${this.#values[i].toFixed(3).padStart(9, &#x27; &#x27;)}&lt;/div&gt;`;
+      }
+      html += &#x27;&lt;/div&gt;&#x27;;
+    }
+    this.#out.innerHTML = html + &#x27;&lt;/div&gt;&#x27;;
+  }
+}
+
+new VectorWindow();
+</pre
+          >
+        </div>
+        <div class="codefile">
+          <div class="fname">lab6/object3.html</div>
+          <pre>
+&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;uk&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;title&gt;Object3 — графік&lt;/title&gt;
+&lt;style&gt;html,body{margin:0;height:100%;background:#fff}canvas{display:block;width:100%;height:100%}&lt;/style&gt;
+&lt;/head&gt;&lt;body&gt;&lt;canvas id=&quot;graph&quot;&gt;&lt;/canvas&gt;
+&lt;script src=&quot;protocol.js&quot;&gt;&lt;/script&gt;&lt;script src=&quot;object3.js&quot;&gt;&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;
+</pre
+          >
+        </div>
+        <div class="codefile">
+          <div class="fname">lab6/object3.js</div>
+          <pre>
+class GraphWindow {
+  #y = []; #canvas;
+
+  constructor() {
+    this.#canvas = document.getElementById(&#x27;graph&#x27;);
+    new MessageServer((msg) =&gt; this.#OnMessage(msg));
+    window.addEventListener(&#x27;resize&#x27;, () =&gt; this.#Paint());
+    this.#Paint();
+  }
+
+  async #OnMessage(msg) {
+    switch (msg.cmd) {
+      case Protocol.PING: return { cmd: Protocol.PONG, from: &#x27;Object3&#x27; };
+      case Protocol.PLOT: {
+        const text = msg.text ?? await this.#ReadClipboard();
+        if (!this.#Parse(text)) return { cmd: Protocol.ERROR, from: &#x27;Object3&#x27;, text: &#x27;no-data&#x27; };
+        this.#Paint();
+        return { cmd: Protocol.DONE, of: Protocol.PLOT, from: &#x27;Object3&#x27;, n: this.#y.length };
+      }
+      case Protocol.QUIT: window.close(); return null;
+    }
+    return { cmd: Protocol.ERROR, from: &#x27;Object3&#x27;, text: &#x27;unknown-command&#x27; };
+  }
+
+  async #ReadClipboard() { try { return await navigator.clipboard.readText(); } catch { return &#x27;&#x27;; } }
+
+  #Parse(text) {
+    const lines = (text || &#x27;&#x27;).split(/\r?\n/).filter((l) =&gt; l.trim());
+    const n = parseInt(lines.shift(), 10);
+    if (!(n &gt; 0) || lines.length &lt; n) return false;
+    const data = lines.slice(0, n).map(Number);
+    if (data.some(Number.isNaN)) return false;
+    this.#y = data; return true;
+  }
+
+  static #NiceStep(range, maxTicks) {
+    if (range &lt;= 0) return 1;
+    const raw = range / maxTicks, mag = 10 ** Math.floor(Math.log10(raw)), norm = raw / mag;
+    return (norm &lt;= 1 ? 1 : norm &lt;= 2 ? 2 : norm &lt;= 5 ? 5 : 10) * mag;
+  }
+
+  #Paint() {
+    const c = this.#canvas, ctx = c.getContext(&#x27;2d&#x27;);
+    c.width = c.clientWidth; c.height = c.clientHeight;
+    ctx.fillStyle = &#x27;#fff&#x27;; ctx.fillRect(0, 0, c.width, c.height);
+    if (!this.#y.length) { ctx.fillStyle = &#x27;#555&#x27;; ctx.font = &#x27;14px sans-serif&#x27;; ctx.fillText(&#x27;Очікування даних від Lab6...&#x27;, 20, 30); return; }
+
+    const L = 60, R = 24, T = 22, B = 40, W = c.width - L - R, H = c.height - T - B;
+    let ymin = Math.min(...this.#y, 0), ymax = Math.max(...this.#y, 0);
+    if (ymax - ymin &lt; 1e-9) { ymax += 1; ymin -= 1; }
+    const ystep = GraphWindow.#NiceStep(ymax - ymin, 8);
+    ymin = Math.floor(ymin / ystep) * ystep; ymax = Math.ceil(ymax / ystep) * ystep;
+    const xmax = Math.max(1, this.#y.length - 1), xstep = Math.max(1, GraphWindow.#NiceStep(xmax, 10));
+    const X = (v) =&gt; L + v / xmax * W, Y = (v) =&gt; T + H - (v - ymin) / (ymax - ymin) * H;
+
+    ctx.font = &#x27;11px sans-serif&#x27;; ctx.lineWidth = 1;
+    for (let v = ymin; v &lt;= ymax + ystep / 2; v += ystep) {
+      ctx.strokeStyle = &#x27;#e4e4e4&#x27;; ctx.beginPath(); ctx.moveTo(L, Y(v)); ctx.lineTo(L + W, Y(v)); ctx.stroke();
+      ctx.fillStyle = &#x27;#000&#x27;; ctx.textAlign = &#x27;right&#x27;; ctx.textBaseline = &#x27;middle&#x27;; ctx.fillText(+v.toPrecision(4), L - 6, Y(v));
+    }
+    for (let v = 0; v &lt;= xmax + 1e-9; v += xstep) {
+      ctx.strokeStyle = &#x27;#e4e4e4&#x27;; ctx.beginPath(); ctx.moveTo(X(v), T); ctx.lineTo(X(v), T + H); ctx.stroke();
+      ctx.fillStyle = &#x27;#000&#x27;; ctx.textAlign = &#x27;center&#x27;; ctx.textBaseline = &#x27;top&#x27;; ctx.fillText(v, X(v), T + H + 5);
+    }
+    ctx.strokeStyle = &#x27;#000&#x27;; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(L, T + H); ctx.lineTo(L, T - 8); ctx.moveTo(L, Y(0)); ctx.lineTo(L + W + 10, Y(0)); ctx.stroke();
+    ctx.textAlign = &#x27;left&#x27;; ctx.fillText(&#x27;y&#x27;, L + 6, T - 10); ctx.fillText(&#x27;x&#x27;, L + W + 4, Y(0) - 16);
+
+    ctx.strokeStyle = &#x27;#c81e1e&#x27;; ctx.fillStyle = &#x27;#c81e1e&#x27;; ctx.lineWidth = 2;
+    ctx.beginPath(); this.#y.forEach((v, i) =&gt; (i ? ctx.lineTo(X(i), Y(v)) : ctx.moveTo(X(i), Y(v)))); ctx.stroke();
+    this.#y.forEach((v, i) =&gt; { ctx.beginPath(); ctx.arc(X(i), Y(v), 2.5, 0, Math.PI * 2); ctx.fill(); });
+  }
+}
+
+new GraphWindow();
+</pre
+          >
+        </div>
+      </section>
+    </main>
+    <script src="../common/ui.js"></script>
+    <script src="../lab6/protocol.js"></script>
+    <script src="../lab6/manager.js"></script>
+    <script src="../lab6/params_dialog.js"></script>
+    <script src="../lab6/lab6.js"></script>
+  </body>
+</html>

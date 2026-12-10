@@ -1,0 +1,409 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="629.336261pt" height="541.08pt" viewBox="0 0 629.336261 541.08" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-06T12:49:24.306683</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 541.08 
+L 629.336261 541.08 
+L 629.336261 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="line2d_1">
+    <path d="M 62.003571 34.92 
+L 62.003571 527.72 
+" clip-path="url(#p8809dd9534)" style="fill: none; stroke-dasharray: 2.96,1.28; stroke-dashoffset: 0; stroke: #000000; stroke-width: 0.8"/>
+   </g>
+   <g id="line2d_2">
+    <path d="M 186.557143 34.92 
+L 186.557143 527.72 
+" clip-path="url(#p8809dd9534)" style="fill: none; stroke-dasharray: 2.96,1.28; stroke-dashoffset: 0; stroke: #000000; stroke-width: 0.8"/>
+   </g>
+   <g id="line2d_3">
+    <path d="M 336.021429 34.92 
+L 336.021429 527.72 
+" clip-path="url(#p8809dd9534)" style="fill: none; stroke-dasharray: 2.96,1.28; stroke-dashoffset: 0; stroke: #000000; stroke-width: 0.8"/>
+   </g>
+   <g id="line2d_4">
+    <path d="M 485.485714 34.92 
+L 485.485714 527.72 
+" clip-path="url(#p8809dd9534)" style="fill: none; stroke-dasharray: 2.96,1.28; stroke-dashoffset: 0; stroke: #000000; stroke-width: 0.8"/>
+   </g>
+   <g id="patch_2">
+    <path d="M 22.146429 34.92 
+L 101.860714 34.92 
+L 101.860714 13.36 
+L 22.146429 13.36 
+z
+" clip-path="url(#p8809dd9534)" style="fill: #e8f4ff; stroke: #000000; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 146.7 34.92 
+L 226.414286 34.92 
+L 226.414286 13.36 
+L 146.7 13.36 
+z
+" clip-path="url(#p8809dd9534)" style="fill: #e8f4ff; stroke: #000000; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 296.164286 34.92 
+L 375.878571 34.92 
+L 375.878571 13.36 
+L 296.164286 13.36 
+z
+" clip-path="url(#p8809dd9534)" style="fill: #e8f4ff; stroke: #000000; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 445.628571 34.92 
+L 525.342857 34.92 
+L 525.342857 13.36 
+L 445.628571 13.36 
+z
+" clip-path="url(#p8809dd9534)" style="fill: #e8f4ff; stroke: #000000; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle" x="62.003571" y="26.737656" transform="rotate(-0 62.003571 26.737656)">Користувач</text>
+   </g>
+   <g id="text_2">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle" x="186.557143" y="26.738047" transform="rotate(-0 186.557143 26.738047)">Lab6</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle" x="336.021429" y="26.738047" transform="rotate(-0 336.021429 26.738047)">Object2</text>
+   </g>
+   <g id="text_4">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle" x="485.485714" y="26.738047" transform="rotate(-0 485.485714 26.738047)">Object3</text>
+   </g>
+   <g id="patch_6">
+    <path d="M 64.006737 59.56 
+Q 124.281506 59.56 183.43824 59.56 
+" style="fill: none; stroke: #000000; stroke-linecap: round"/>
+    <path d="M 179.43824 57.56 
+L 183.43824 59.56 
+L 179.43824 61.56 
+" style="fill: none; stroke: #000000; stroke-linecap: round"/>
+   </g>
+   <g id="text_5">
+    <g id="patch_7">
+     <path d="M 79.062349 58.415992 
+L 169.498365 58.415992 
+L 169.498365 48.895992 
+L 79.062349 48.895992 
+z
+" style="fill: #ffffff"/>
+    </g>
+    <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: middle" x="124.280357" y="55.864" transform="rotate(-0 124.280357 55.864)">Меню «Виконати...»</text>
+   </g>
+   <g id="patch_8">
+    <path d="M 184.553977 87.28 
+Q 124.279209 87.28 65.122474 87.28 
+" style="fill: none; stroke-dasharray: 3.7,1.6; stroke-dashoffset: 0; stroke: #c0392b; stroke-linecap: round"/>
+    <path d="M 69.122474 89.28 
+L 65.122474 87.28 
+L 69.122474 85.28 
+" style="fill: none; stroke-dasharray: 3.7,1.6; stroke-dashoffset: 0; stroke: #c0392b; stroke-linecap: round"/>
+   </g>
+   <g id="text_6">
+    <g id="patch_9">
+     <path d="M 81.907857 86.135992 
+L 166.652857 86.135992 
+L 166.652857 76.615328 
+L 81.907857 76.615328 
+z
+" style="fill: #ffffff"/>
+    </g>
+    <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: middle" x="124.280357" y="83.584" transform="rotate(-0 124.280357 83.584)">Діалог: n, Min, Max</text>
+   </g>
+   <g id="patch_10">
+    <path d="M 64.006737 115 
+Q 124.281506 115 183.43824 115 
+" style="fill: none; stroke: #000000; stroke-linecap: round"/>
+    <path d="M 179.43824 113 
+L 183.43824 115 
+L 179.43824 117 
+" style="fill: none; stroke: #000000; stroke-linecap: round"/>
+   </g>
+   <g id="text_7">
+    <g id="patch_11">
+     <path d="M 98.988209 113.855992 
+L 149.572506 113.855992 
+L 149.572506 104.335328 
+L 98.988209 104.335328 
+z
+" style="fill: #ffffff"/>
+    </g>
+    <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: middle" x="124.280357" y="111.304" transform="rotate(-0 124.280357 111.304)">[Виконати]</text>
+   </g>
+   <g id="patch_12">
+    <path d="M 188.559548 142.72 
+Q 261.289199 142.72 332.900815 142.72 
+" style="fill: none; stroke: #000000; stroke-linecap: round"/>
+    <path d="M 328.900815 140.72 
+L 332.900815 142.72 
+L 328.900815 144.72 
+" style="fill: none; stroke: #000000; stroke-linecap: round"/>
+   </g>
+   <g id="text_8">
+    <g id="patch_13">
+     <path d="M 141.250028 141.575992 
+L 381.328544 141.575992 
+L 381.328544 132.055328 
+L 141.250028 132.055328 
+z
+" style="fill: #ffffff"/>
+    </g>
+    <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: middle" x="261.289286" y="139.024" transform="rotate(-0 261.289286 139.024)">window.open + PING (немає відповіді → завантажити)</text>
+   </g>
+   <g id="patch_14">
+    <path d="M 188.559548 170.44 
+Q 336.023605 170.44 482.369627 170.44 
+" style="fill: none; stroke: #000000; stroke-linecap: round"/>
+    <path d="M 478.369627 168.44 
+L 482.369627 170.44 
+L 478.369627 172.44 
+" style="fill: none; stroke: #000000; stroke-linecap: round"/>
+   </g>
+   <g id="text_9">
+    <g id="patch_15">
+     <path d="M 161.178599 169.295992 
+L 401.257115 169.295992 
+L 401.257115 159.775328 
+L 161.178599 159.775328 
+z
+" style="fill: #ffffff"/>
+    </g>
+    <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: middle" x="281.217857" y="166.744" transform="rotate(-0 281.217857 166.744)">window.open + PING (немає відповіді → завантажити)</text>
+   </g>
+   <g id="patch_16">
+    <path d="M 334.019023 198.16 
+Q 261.289373 198.16 189.677757 198.16 
+" style="fill: none; stroke-dasharray: 3.7,1.6; stroke-dashoffset: 0; stroke: #c0392b; stroke-linecap: round"/>
+    <path d="M 193.677757 200.16 
+L 189.677757 198.16 
+L 193.677757 196.16 
+" style="fill: none; stroke-dasharray: 3.7,1.6; stroke-dashoffset: 0; stroke: #c0392b; stroke-linecap: round"/>
+   </g>
+   <g id="text_10">
+    <g id="patch_17">
+     <path d="M 230.083661 197.015992 
+L 292.494911 197.015992 
+L 292.494911 187.495992 
+L 230.083661 187.495992 
+z
+" style="fill: #ffffff"/>
+    </g>
+    <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: middle" x="261.289286" y="194.464" transform="rotate(-0 261.289286 194.464)">READY / PONG</text>
+   </g>
+   <g id="patch_18">
+    <path d="M 483.483309 225.88 
+Q 336.019253 225.88 189.67323 225.88 
+" style="fill: none; stroke-dasharray: 3.7,1.6; stroke-dashoffset: 0; stroke: #c0392b; stroke-linecap: round"/>
+    <path d="M 193.67323 227.88 
+L 189.67323 225.88 
+L 193.67323 223.88 
+" style="fill: none; stroke-dasharray: 3.7,1.6; stroke-dashoffset: 0; stroke: #c0392b; stroke-linecap: round"/>
+   </g>
+   <g id="text_11">
+    <g id="patch_19">
+     <path d="M 250.012232 224.735992 
+L 312.423482 224.735992 
+L 312.423482 215.215992 
+L 250.012232 215.215992 
+z
+" style="fill: #ffffff"/>
+    </g>
+    <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: middle" x="281.217857" y="222.184" transform="rotate(-0 281.217857 222.184)">READY / PONG</text>
+   </g>
+   <g id="patch_20">
+    <path d="M 188.559548 253.6 
+Q 261.289199 253.6 332.900815 253.6 
+" style="fill: none; stroke: #000000; stroke-linecap: round"/>
+    <path d="M 328.900815 251.6 
+L 332.900815 253.6 
+L 328.900815 255.6 
+" style="fill: none; stroke: #000000; stroke-linecap: round"/>
+   </g>
+   <g id="text_12">
+    <g id="patch_21">
+     <path d="M 215.222606 252.455992 
+L 307.355965 252.455992 
+L 307.355965 242.935328 
+L 215.222606 242.935328 
+z
+" style="fill: #ffffff"/>
+    </g>
+    <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: middle" x="261.289286" y="249.904" transform="rotate(-0 261.289286 249.904)">GENERATE n Min Max</text>
+   </g>
+   <g id="patch_22">
+    <path d="M 340.343774 282.130417 
+Q 353.312799 288.249799 341.355743 293.892058 
+" style="fill: none; stroke: #000000; stroke-linecap: round"/>
+    <path d="M 345.826722 293.993792 
+L 341.355743 293.892058 
+L 344.119718 290.376316 
+" style="fill: none; stroke: #000000; stroke-linecap: round"/>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 8.5px; font-family: 'DejaVu Sans'" transform="translate(370.896429 284.514463)">створити вектор, показати,</text>
+    <text style="font-size: 8.5px; font-family: 'DejaVu Sans'" transform="translate(370.896429 294.861553)">записати в буфер обміну</text>
+   </g>
+   <g id="patch_23">
+    <path d="M 334.019023 315.2 
+Q 261.289373 315.2 189.677757 315.2 
+" style="fill: none; stroke-dasharray: 3.7,1.6; stroke-dashoffset: 0; stroke: #c0392b; stroke-linecap: round"/>
+    <path d="M 193.677757 317.2 
+L 189.677757 315.2 
+L 193.677757 313.2 
+" style="fill: none; stroke-dasharray: 3.7,1.6; stroke-dashoffset: 0; stroke: #c0392b; stroke-linecap: round"/>
+   </g>
+   <g id="text_14">
+    <g id="patch_24">
+     <path d="M 220.418231 314.055992 
+L 302.16034 314.055992 
+L 302.16034 304.535992 
+L 220.418231 304.535992 
+z
+" style="fill: #ffffff"/>
+    </g>
+    <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: middle" x="261.289286" y="311.504" transform="rotate(-0 261.289286 311.504)">DONE GENERATE n</text>
+   </g>
+   <g id="patch_25">
+    <path d="M 188.559548 342.92 
+Q 336.023605 342.92 482.369627 342.92 
+" style="fill: none; stroke: #000000; stroke-linecap: round"/>
+    <path d="M 478.369627 340.92 
+L 482.369627 342.92 
+L 478.369627 344.92 
+" style="fill: none; stroke: #000000; stroke-linecap: round"/>
+   </g>
+   <g id="text_15">
+    <g id="patch_26">
+     <path d="M 269.987232 341.775992 
+L 292.448482 341.775992 
+L 292.448482 332.255992 
+L 269.987232 332.255992 
+z
+" style="fill: #ffffff"/>
+    </g>
+    <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: middle" x="281.217857" y="339.224" transform="rotate(-0 281.217857 339.224)">PLOT</text>
+   </g>
+   <g id="patch_27">
+    <path d="M 489.80806 371.450417 
+Q 502.777085 377.569799 490.820029 383.212058 
+" style="fill: none; stroke: #000000; stroke-linecap: round"/>
+    <path d="M 495.291007 383.313792 
+L 490.820029 383.212058 
+L 493.584003 379.696316 
+" style="fill: none; stroke: #000000; stroke-linecap: round"/>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 8.5px; font-family: 'DejaVu Sans'" transform="translate(520.360714 373.907178)">зчитати буфер обміну,</text>
+    <text style="font-size: 8.5px; font-family: 'DejaVu Sans'" transform="translate(520.360714 384.254268)">побудувати графік</text>
+   </g>
+   <g id="patch_28">
+    <path d="M 483.483309 404.52 
+Q 336.019253 404.52 189.67323 404.52 
+" style="fill: none; stroke-dasharray: 3.7,1.6; stroke-dashoffset: 0; stroke: #c0392b; stroke-linecap: round"/>
+    <path d="M 193.67323 406.52 
+L 189.67323 404.52 
+L 193.67323 402.52 
+" style="fill: none; stroke-dasharray: 3.7,1.6; stroke-dashoffset: 0; stroke: #c0392b; stroke-linecap: round"/>
+   </g>
+   <g id="text_17">
+    <g id="patch_29">
+     <path d="M 252.109342 403.375992 
+L 310.326373 403.375992 
+L 310.326373 393.855992 
+L 252.109342 393.855992 
+z
+" style="fill: #ffffff"/>
+    </g>
+    <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: middle" x="281.217857" y="400.824" transform="rotate(-0 281.217857 400.824)">DONE PLOT n</text>
+   </g>
+   <g id="patch_30">
+    <path d="M 64.006737 432.24 
+Q 124.281506 432.24 183.43824 432.24 
+" style="fill: none; stroke: #000000; stroke-linecap: round"/>
+    <path d="M 179.43824 430.24 
+L 183.43824 432.24 
+L 179.43824 434.24 
+" style="fill: none; stroke: #000000; stroke-linecap: round"/>
+   </g>
+   <g id="text_18">
+    <g id="patch_31">
+     <path d="M 91.180826 431.095992 
+L 157.379888 431.095992 
+L 157.379888 421.575328 
+L 91.180826 421.575328 
+z
+" style="fill: #ffffff"/>
+    </g>
+    <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: middle" x="124.280357" y="428.544" transform="rotate(-0 124.280357 428.544)">Закриття Lab6</text>
+   </g>
+   <g id="patch_32">
+    <path d="M 188.559548 459.96 
+Q 261.289199 459.96 332.900815 459.96 
+" style="fill: none; stroke: #000000; stroke-linecap: round"/>
+    <path d="M 328.900815 457.96 
+L 332.900815 459.96 
+L 328.900815 461.96 
+" style="fill: none; stroke: #000000; stroke-linecap: round"/>
+   </g>
+   <g id="text_19">
+    <g id="patch_33">
+     <path d="M 250.4737 458.815992 
+L 272.104872 458.815992 
+L 272.104872 449.295992 
+L 250.4737 449.295992 
+z
+" style="fill: #ffffff"/>
+    </g>
+    <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: middle" x="261.289286" y="456.264" transform="rotate(-0 261.289286 456.264)">QUIT</text>
+   </g>
+   <g id="patch_34">
+    <path d="M 188.559548 487.68 
+Q 336.023605 487.68 482.369627 487.68 
+" style="fill: none; stroke: #000000; stroke-linecap: round"/>
+    <path d="M 478.369627 485.68 
+L 482.369627 487.68 
+L 478.369627 489.68 
+" style="fill: none; stroke: #000000; stroke-linecap: round"/>
+   </g>
+   <g id="text_20">
+    <g id="patch_35">
+     <path d="M 270.402271 486.535992 
+L 292.033443 486.535992 
+L 292.033443 477.015992 
+L 270.402271 477.015992 
+z
+" style="fill: #ffffff"/>
+    </g>
+    <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: middle" x="281.217857" y="483.984" transform="rotate(-0 281.217857 483.984)">QUIT</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p8809dd9534">
+   <rect x="7.2" y="7.2" width="558" height="526.68"/>
+  </clipPath>
+ </defs>
+</svg>

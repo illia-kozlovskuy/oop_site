@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="uk">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Лабораторна робота №1 — ООП</title>
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <span class="brand">ООП · лабораторні</span>
+      <nav>
+        <a href="../index.html" class="">Головна</a
+        ><a href="../lab1/index.html" class="active">Лаб 1</a
+        ><a href="../lab2/index.html" class="">Лаб 2</a
+        ><a href="../lab3/index.html" class="">Лаб 3</a
+        ><a href="../lab4/index.html" class="">Лаб 4</a
+        ><a href="../lab5/index.html" class="">Лаб 5</a
+        ><a href="../lab6/index.html" class="">Лаб 6</a>
+      </nav>
+    </header>
+    <main class="container">
+      <section class="hero">
+        <div class="badges">
+          <span class="badge">Лабораторна робота №1</span>
+        </div>
+        <h1>
+          Знайомство із середовищем розробки та складання модульних проєктів
+        </h1>
+        <p>
+          Отримати перші навички створення віконних програм та навчитися
+          модульному програмуванню.
+        </p>
+      </section>
+      <div class="tabs">
+        <button class="active" data-tab="t-app">Програма</button
+        ><button data-tab="t-var">Завдання і варіант</button>
+        <button data-tab="t-diag">Діаграма</button
+        ><button data-tab="t-code">Код</button>
+      </div>
+      <section class="tab active" id="t-app">
+        <p class="note">Відкрийте меню «Дія» → «Робота1» або «Робота2».</p>
+        <div class="appwin" id="app">
+          <div class="titlebar"><span class="t">Lab1</span></div>
+          <div class="menubar"></div>
+          <div class="clientText"></div>
+        </div>
+      </section>
+      <section class="tab" id="t-var">
+        <div class="panel">
+          <h3>Варіант завдання</h3>
+          <table class="var">
+            <tr>
+              <th>Параметр</th>
+              <th>Обчислення</th>
+              <th>Значення</th>
+            </tr>
+            <tr>
+              <td>В1 (пункт «Робота1»)</td>
+              <td>15 mod 4 = 3</td>
+              <td>
+                Діалог зі списком (List Box) груп факультету та кнопками [Так] і
+                [Відміна]; вибраний рядок показується в головному вікні.
+              </td>
+            </tr>
+            <tr>
+              <td>В2 (пункт «Робота2»)</td>
+              <td>(15 + 1) mod 4 = 0</td>
+              <td>
+                Діалог вводу тексту (Edit Control) з кнопками [Так] і [Відміна];
+                введений текст показується в головному вікні.
+              </td>
+            </tr>
+          </table>
+        </div>
+        <div class="panel">
+          <h3>Основні вимоги та як їх виконано</h3>
+          <ul class="tight">
+            <li>
+              Функція В1 — у модулі module1.js, функція В2 — у модулі
+              module2.js.
+            </li>
+            <li>
+              Класи діалогів та їхні обробники приховані всередині модулів
+              (замикання + приватні поля #); назовні видно лише Func_MOD1 /
+              Func_MOD2.
+            </li>
+            <li>
+              Модулі не підключають один одного; діалоги модальні, тож одночасно
+              відкритий лише один.
+            </li>
+          </ul>
+        </div>
+      </section>
+      <section class="tab" id="t-diag">
+        <div class="panel">
+          <h3>Схема модулів</h3>
+          <img
+            src="../img/lab1.svg"
+            alt="Діаграма"
+            style="
+              max-width: 100%;
+              background: #fff;
+              border-radius: 8px;
+              padding: 10px;
+            "
+          />
+        </div>
+      </section>
+      <section class="tab" id="t-code">
+        <div class="codefile">
+          <div class="fname">lab1/module1.js</div>
+          <pre>
+const Func_MOD1 = (() =&gt; {
+  class GroupListDialog {
+    #dlg; #list; #resolve;
+    static #groups = [&#x27;ІМ-51&#x27;, &#x27;ІМ-52&#x27;, &#x27;ІМ-53&#x27;, &#x27;ІМ-54&#x27;, &#x27;ІМ-55&#x27;, &#x27;ІП-51&#x27;, &#x27;ІП-52&#x27;, &#x27;ІП-53&#x27;, &#x27;ІП-54&#x27;,
+      &#x27;ІП-55&#x27;, &#x27;ІО-51&#x27;, &#x27;ІО-52&#x27;, &#x27;ІО-53&#x27;, &#x27;ІО-54&#x27;, &#x27;ІС-51&#x27;, &#x27;ІС-52&#x27;, &#x27;ІС-53&#x27;, &#x27;ІТ-51&#x27;, &#x27;ІТ-52&#x27;, &#x27;ІК-51&#x27;, &#x27;ІК-52&#x27;];
+
+    constructor() {
+      this.#dlg = document.createElement(&#x27;dialog&#x27;);
+      this.#dlg.className = &#x27;wdlg&#x27;;
+      this.#dlg.innerHTML =
+        &#x27;&lt;div class=&quot;dtitle&quot;&gt;Робота 1 — вибір групи&lt;/div&gt;&#x27; +
+        &#x27;&lt;div class=&quot;dbody&quot;&gt;&lt;label&gt;Групи факультету ФІОТ:&lt;/label&gt;&lt;select size=&quot;10&quot;&gt;&lt;/select&gt;&lt;/div&gt;&#x27; +
+        &#x27;&lt;div class=&quot;dbtns&quot;&gt;&lt;button class=&quot;def&quot;&gt;Так&lt;/button&gt;&lt;button&gt;Відміна&lt;/button&gt;&lt;/div&gt;&#x27;;
+      this.#list = this.#dlg.querySelector(&#x27;select&#x27;);
+      this.#fillGroups();
+      const [ok, cancel] = this.#dlg.querySelectorAll(&#x27;button&#x27;);
+      ok.onclick = () =&gt; this.#onOk();
+      cancel.onclick = () =&gt; this.#close(null);
+      this.#list.ondblclick = () =&gt; this.#onOk();
+      this.#dlg.addEventListener(&#x27;cancel&#x27;, (e) =&gt; { e.preventDefault(); this.#close(null); });
+    }
+
+    #fillGroups() {
+      for (const g of GroupListDialog.#groups) this.#list.add(new Option(g, g));
+      this.#list.selectedIndex = 0;
+    }
+
+    #onOk() {
+      if (this.#list.selectedIndex &lt; 0) { alert(&#x27;Спочатку виберіть рядок списку&#x27;); return; }
+      this.#close(this.#list.value);
+    }
+
+    #close(result) {
+      this.#dlg.close();
+      this.#dlg.remove();
+      this.#resolve(result);
+    }
+
+    exec() {
+      document.body.appendChild(this.#dlg);
+      this.#dlg.showModal();
+      return new Promise((r) =&gt; { this.#resolve = r; });
+    }
+  }
+
+  return function Func_MOD1() { return new GroupListDialog().exec(); };
+})();
+</pre
+          >
+        </div>
+        <div class="codefile">
+          <div class="fname">lab1/module2.js</div>
+          <pre>
+const Func_MOD2 = (() =&gt; {
+  class TextInputDialog {
+    #dlg; #edit; #resolve;
+
+    constructor() {
+      this.#dlg = document.createElement(&#x27;dialog&#x27;);
+      this.#dlg.className = &#x27;wdlg&#x27;;
+      this.#dlg.innerHTML =
+        &#x27;&lt;div class=&quot;dtitle&quot;&gt;Робота 2 — введення тексту&lt;/div&gt;&#x27; +
+        &#x27;&lt;div class=&quot;dbody&quot;&gt;&lt;label&gt;Введіть рядок тексту:&lt;/label&gt;&lt;input type=&quot;text&quot; style=&quot;min-width:320px&quot;&gt;&lt;/div&gt;&#x27; +
+        &#x27;&lt;div class=&quot;dbtns&quot;&gt;&lt;button class=&quot;def&quot;&gt;Так&lt;/button&gt;&lt;button&gt;Відміна&lt;/button&gt;&lt;/div&gt;&#x27;;
+      this.#edit = this.#dlg.querySelector(&#x27;input&#x27;);
+      const [ok, cancel] = this.#dlg.querySelectorAll(&#x27;button&#x27;);
+      ok.onclick = () =&gt; this.#close(this.#edit.value);
+      cancel.onclick = () =&gt; this.#close(null);
+      this.#edit.onkeydown = (e) =&gt; { if (e.key === &#x27;Enter&#x27;) this.#close(this.#edit.value); };
+      this.#dlg.addEventListener(&#x27;cancel&#x27;, (e) =&gt; { e.preventDefault(); this.#close(null); });
+    }
+
+    #close(result) {
+      this.#dlg.close();
+      this.#dlg.remove();
+      this.#resolve(result);
+    }
+
+    exec() {
+      document.body.appendChild(this.#dlg);
+      this.#dlg.showModal();
+      this.#edit.focus();
+      return new Promise((r) =&gt; { this.#resolve = r; });
+    }
+  }
+
+  return function Func_MOD2() { return new TextInputDialog().exec(); };
+})();
+</pre
+          >
+        </div>
+        <div class="codefile">
+          <div class="fname">lab1/lab1.js</div>
+          <pre>
+class MainWindow {
+  #client; #caption = &#x27;&#x27;; #text = &#x27;&#x27;;
+
+  constructor(root) {
+    this.#client = root.querySelector(&#x27;.clientText&#x27;);
+    const menu = new MenuBar(root.querySelector(&#x27;.menubar&#x27;));
+    menu.addMenu(&#x27;Файл&#x27;, [{ text: &#x27;Вихід&#x27;, action: () =&gt; this.#onExit() }]);
+    menu.addMenu(&#x27;Дія&#x27;, [
+      { text: &#x27;Робота1&#x27;, action: () =&gt; this.#onWork1() },
+      { text: &#x27;Робота2&#x27;, action: () =&gt; this.#onWork2() },
+    ]);
+    menu.addMenu(&#x27;Довідка&#x27;, [{ text: &#x27;Про програму&#x27;, action: () =&gt; alert(&#x27;Лабораторна робота №1\nКозловський Ілля, ІМ-54&#x27;) }]);
+    this.#paint();
+  }
+
+  #paint() {
+    this.#client.textContent = this.#caption ? this.#caption + this.#text : &#x27;&#x27;;
+  }
+
+  async #onWork1() {
+    const res = await Func_MOD1();
+    if (res !== null) { this.#caption = &#x27;Вибрана група: &#x27;; this.#text = res; this.#paint(); }
+  }
+
+  async #onWork2() {
+    const res = await Func_MOD2();
+    if (res !== null) { this.#caption = &#x27;Введений текст: &#x27;; this.#text = res; this.#paint(); }
+  }
+
+  #onExit() { this.#caption = &#x27;&#x27;; this.#text = &#x27;&#x27;; this.#paint(); }
+}
+
+new MainWindow(document.getElementById(&#x27;app&#x27;));
+</pre
+          >
+        </div>
+      </section>
+    </main>
+    <script src="../common/ui.js"></script>
+    <script src="../lab1/module1.js"></script>
+    <script src="../lab1/module2.js"></script>
+    <script src="../lab1/lab1.js"></script>
+  </body>
+</html>

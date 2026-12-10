@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="uk">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Лабораторна робота №4 — ООП</title>
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <span class="brand">ООП · лабораторні</span>
+      <nav>
+        <a href="../index.html" class="">Головна</a
+        ><a href="../lab1/index.html" class="">Лаб 1</a
+        ><a href="../lab2/index.html" class="">Лаб 2</a
+        ><a href="../lab3/index.html" class="">Лаб 3</a
+        ><a href="../lab4/index.html" class="active">Лаб 4</a
+        ><a href="../lab5/index.html" class="">Лаб 5</a
+        ><a href="../lab6/index.html" class="">Лаб 6</a>
+      </nav>
+    </header>
+    <main class="container">
+      <section class="hero">
+        <div class="badges">
+          <span class="badge">Лабораторна робота №4</span>
+        </div>
+        <h1>Вдосконалення структури коду графічного редактора об&#x27;єктів</h1>
+        <p>
+          Модернізувати код графічного редактора для зручного додавання нових
+          типів об&#x27;єктів.
+        </p>
+      </section>
+      <div class="tabs">
+        <button class="active" data-tab="t-app">Програма</button
+        ><button data-tab="t-var">Завдання і варіант</button>
+        <button data-tab="t-diag">Діаграма</button
+        ><button data-tab="t-code">Код</button>
+      </div>
+      <section class="tab active" id="t-app">
+        <p class="note">
+          Спробуйте нові інструменти — «Лінія з кружечками» та «Каркас куба»
+          (дві останні кнопки).
+        </p>
+        <div class="appwin" id="app">
+          <div class="titlebar"><span class="t">Lab4</span></div>
+          <div class="menubar"></div>
+          <div class="toolbar"></div>
+          <canvas class="client" width="820" height="460"></canvas>
+        </div>
+      </section>
+      <section class="tab" id="t-var">
+        <div class="panel">
+          <h3>Варіант завдання</h3>
+          <table class="var">
+            <tr>
+              <th>Параметр</th>
+              <th>Обчислення</th>
+              <th>Значення</th>
+            </tr>
+            <tr>
+              <td>Об&#x27;єкт MyEditor</td>
+              <td>15 — непарний</td>
+              <td>
+                глобальний статичний об&#x27;єкт (const ED = new MyEditor())
+              </td>
+            </tr>
+            <tr>
+              <td>Кольори та стилі</td>
+              <td>—</td>
+              <td>як у лаб. №3; «гумовий» слід — пунктир для всіх фігур</td>
+            </tr>
+            <tr>
+              <td>Нові фігури</td>
+              <td>—</td>
+              <td>
+                лінія з кружечками (темно-зелена, світло-зелені кружечки),
+                каркас куба (темно-сині ребра)
+              </td>
+            </tr>
+            <tr>
+              <td>Toolbar</td>
+              <td>—</td>
+              <td>кнопки з підказками для всіх шести типів</td>
+            </tr>
+          </table>
+        </div>
+        <div class="panel">
+          <h3>Основні вимоги та як їх виконано</h3>
+          <ul class="tight">
+            <li>
+              MyEditor не залежить від конкретних типів: Start(shape) приймає
+              об&#x27;єкт-зразок, нові об&#x27;єкти створюються через Clone().
+            </li>
+            <li>
+              JavaScript не підтримує множинного успадкування, тому (як дозволяє
+              методичка) воно замінене композицією: LineOOShape успадковує
+              LineShape і містить EllipseShape; CubeShape успадковує LineShape і
+              містить RectShape. Лінії малюються LineShape.Show, кружечки —
+              EllipseShape.Show, грані — RectShape.Show.
+            </li>
+          </ul>
+        </div>
+      </section>
+      <section class="tab" id="t-diag">
+        <div class="panel">
+          <h3>Діаграма класів</h3>
+          <img
+            src="../img/lab4.svg"
+            alt="Діаграма"
+            style="
+              max-width: 100%;
+              background: #fff;
+              border-radius: 8px;
+              padding: 10px;
+            "
+          />
+        </div>
+      </section>
+      <section class="tab" id="t-code">
+        <div class="codefile">
+          <div class="fname">lab4/shape.js</div>
+          <pre>
+class Shape {
+  _x1 = 0; _y1 = 0; _x2 = 0; _y2 = 0;
+  _rubber = false;
+
+  constructor() { if (new.target === Shape) throw new TypeError(&#x27;Shape — абстрактний клас&#x27;); }
+
+  Set(x1, y1, x2, y2) { this._x1 = x1; this._y1 = y1; this._x2 = x2; this._y2 = y2; }
+  SetRubber(on) { this._rubber = on; }
+  SetByInput(x1, y1, x2, y2) { this.Set(x1, y1, x2, y2); }
+
+  Show(ctx) { throw new Error(&#x27;Show() — абстрактний метод&#x27;); }
+  Clone() { throw new Error(&#x27;Clone() — абстрактний метод&#x27;); }
+
+  _Pen(ctx, color, width = 1) {
+    ctx.lineWidth = this._rubber ? 1 : width;
+    ctx.strokeStyle = this._rubber ? &#x27;#000&#x27; : color;
+    ctx.setLineDash(this._rubber ? [5, 4] : []);
+  }
+  _Fill(ctx, color) {
+    if (this._rubber || !color) return false;
+    ctx.fillStyle = color; return true;
+  }
+}
+</pre
+          >
+        </div>
+        <div class="codefile">
+          <div class="fname">lab4/point_shape.js</div>
+          <pre>
+class PointShape extends Shape {
+  Show(ctx) { ctx.fillStyle = &#x27;#000&#x27;; ctx.fillRect(this._x1 - 1, this._y1 - 1, 3, 3); }
+  Clone() { return new PointShape(); }
+}
+</pre
+          >
+        </div>
+        <div class="codefile">
+          <div class="fname">lab4/line_shape.js</div>
+          <pre>
+class LineShape extends Shape {
+  _lineColor = &#x27;#000&#x27;;
+  Show(ctx) {
+    this._Pen(ctx, this._lineColor);
+    ctx.beginPath(); ctx.moveTo(this._x1 + .5, this._y1 + .5); ctx.lineTo(this._x2 + .5, this._y2 + .5); ctx.stroke();
+  }
+  Clone() { return new LineShape(); }
+}
+</pre
+          >
+        </div>
+        <div class="codefile">
+          <div class="fname">lab4/rect_shape.js</div>
+          <pre>
+class RectShape extends Shape {
+  _rectPen = &#x27;#000&#x27;;
+  _rectFill = &#x27;#ffa500&#x27;;
+  Show(ctx) {
+    const x = Math.min(this._x1, this._x2), y = Math.min(this._y1, this._y2);
+    const w = Math.abs(this._x2 - this._x1), h = Math.abs(this._y2 - this._y1);
+    if (this._Fill(ctx, this._rectFill)) ctx.fillRect(x, y, w, h);
+    this._Pen(ctx, this._rectPen); ctx.strokeRect(x + .5, y + .5, w, h);
+  }
+  Clone() { return new RectShape(); }
+}
+</pre
+          >
+        </div>
+        <div class="codefile">
+          <div class="fname">lab4/ellipse_shape.js</div>
+          <pre>
+class EllipseShape extends Shape {
+  _ellipsePen = &#x27;#000&#x27;;
+  _ellipseFill = &#x27;#fff&#x27;;
+  SetByInput(x1, y1, x2, y2) { this.Set(2 * x1 - x2, 2 * y1 - y2, x2, y2); }
+  Show(ctx) {
+    ctx.beginPath();
+    ctx.ellipse((this._x1 + this._x2) / 2, (this._y1 + this._y2) / 2,
+      Math.abs(this._x2 - this._x1) / 2, Math.abs(this._y2 - this._y1) / 2, 0, 0, Math.PI * 2);
+    if (this._Fill(ctx, this._ellipseFill)) ctx.fill();
+    this._Pen(ctx, this._ellipsePen); ctx.stroke();
+  }
+  Clone() { return new EllipseShape(); }
+}
+</pre
+          >
+        </div>
+        <div class="codefile">
+          <div class="fname">lab4/lineoo_shape.js</div>
+          <pre>
+class LineOOShape extends LineShape {
+  static #R = 7;
+  #circle = new EllipseShape();
+
+  constructor() {
+    super();
+    this._lineColor = &#x27;#006400&#x27;;
+    this.#circle._ellipsePen = &#x27;#006400&#x27;;
+    this.#circle._ellipseFill = &#x27;#90ee90&#x27;;
+  }
+
+  Show(ctx) {
+    const R = LineOOShape.#R;
+    super.Show(ctx);
+    this.#circle.SetRubber(this._rubber);
+    this.#circle.Set(this._x1 - R, this._y1 - R, this._x1 + R, this._y1 + R);
+    this.#circle.Show(ctx);
+    this.#circle.Set(this._x2 - R, this._y2 - R, this._x2 + R, this._y2 + R);
+    this.#circle.Show(ctx);
+  }
+  Clone() { return new LineOOShape(); }
+}
+</pre
+          >
+        </div>
+        <div class="codefile">
+          <div class="fname">lab4/cube_shape.js</div>
+          <pre>
+class CubeShape extends LineShape {
+  #face = new RectShape();
+
+  constructor() {
+    super();
+    this._lineColor = &#x27;#0000a0&#x27;;
+    this.#face._rectPen = &#x27;#0000a0&#x27;;
+    this.#face._rectFill = null;
+  }
+
+  Show(ctx) {
+    const x1 = this._x1, y1 = this._y1, x2 = this._x2, y2 = this._y2;
+    const d = Math.round(Math.abs(x2 - x1) / 3);
+    this.#face.SetRubber(this._rubber);
+    this.#face.Set(x1, y1, x2, y2);                 this.#face.Show(ctx);
+    this.#face.Set(x1 + d, y1 - d, x2 + d, y2 - d); this.#face.Show(ctx);
+    for (const [x, y] of [[x1, y1], [x2, y1], [x1, y2], [x2, y2]]) {
+      this.Set(x, y, x + d, y - d);
+      super.Show(ctx);
+    }
+    this.Set(x1, y1, x2, y2);
+  }
+  Clone() { return new CubeShape(); }
+}
+</pre
+          >
+        </div>
+        <div class="codefile">
+          <div class="fname">lab4/my_editor.js</div>
+          <pre>
+class MyEditor {
+  static #MAX_SHAPES = 116;
+  #pshape = null;
+  #count = 0;
+  #prototype = null;
+  #drawing = false;
+  #sx = 0; #sy = 0; #cx = 0; #cy = 0;
+
+  Start(shape) { this.#prototype = shape; this.#drawing = false; }
+
+  OnLBdown(wnd, x, y) {
+    if (!this.#prototype) return;
+    this.#drawing = true; this.#sx = this.#cx = x; this.#sy = this.#cy = y;
+  }
+  OnMouseMove(wnd, x, y) {
+    if (!this.#drawing) return;
+    this.#cx = x; this.#cy = y; wnd.Invalidate();
+  }
+  OnLBup(wnd, x, y) {
+    if (!this.#drawing) return;
+    this.#drawing = false;
+    if (!this.#pshape) this.#pshape = new Array(MyEditor.#MAX_SHAPES);
+    if (this.#count &lt; MyEditor.#MAX_SHAPES) {
+      const s = this.#prototype.Clone();
+      s.SetByInput(this.#sx, this.#sy, x, y);
+      this.#pshape[this.#count++] = s;
+    }
+    wnd.Invalidate();
+  }
+  OnPaint(wnd, ctx) {
+    for (let i = 0; i &lt; this.#count; i++) this.#pshape[i].Show(ctx);
+    if (this.#drawing &amp;&amp; this.#prototype) {
+      this.#prototype.SetByInput(this.#sx, this.#sy, this.#cx, this.#cy);
+      this.#prototype.SetRubber(true);
+      this.#prototype.Show(ctx);
+      this.#prototype.SetRubber(false);
+    }
+  }
+}
+</pre
+          >
+        </div>
+        <div class="codefile">
+          <div class="fname">lab4/toolbar.js</div>
+          <pre>
+class MyToolbar {
+  #bar; #buttons = new Map(); #onCommand;
+
+  constructor(el, onCommand) { this.#bar = el; this.#onCommand = onCommand; }
+
+  AddButton(id, iconSvg, tooltip) {
+    const b = document.createElement(&#x27;button&#x27;);
+    b.innerHTML = iconSvg;
+    Tooltip.attach(b, tooltip);
+    b.addEventListener(&#x27;click&#x27;, () =&gt; this.#OnToolClick(id));
+    this.#bar.appendChild(b);
+    this.#buttons.set(id, b);
+  }
+
+  #OnToolClick(id) { this.#onCommand(id); }
+
+  OnSelect(id) { for (const [k, b] of this.#buttons) b.classList.toggle(&#x27;pressed&#x27;, k === id); }
+}
+</pre
+          >
+        </div>
+        <div class="codefile">
+          <div class="fname">lab4/lab4.js</div>
+          <pre>
+const IDM = { POINT: 1, LINE: 2, RECT: 3, ELLIPSE: 4, LINEOO: 5, CUBE: 6 };
+const ED = new MyEditor();
+
+class MainWindow {
+  #objects; #toolbar; #currentType = 0;
+
+  constructor(root) {
+    new CanvasWindow(root.querySelector(&#x27;canvas&#x27;), () =&gt; ED);
+    const menu = new MenuBar(root.querySelector(&#x27;.menubar&#x27;));
+    menu.addMenu(&#x27;Файл&#x27;, [{ text: &#x27;Вихід&#x27;, action: () =&gt; location.href = &#x27;../index.html&#x27; }]);
+    const tools = [
+      [IDM.POINT, &#x27;point&#x27;, &#x27;Крапка&#x27;], [IDM.LINE, &#x27;line&#x27;, &#x27;Лінія&#x27;], [IDM.RECT, &#x27;rect&#x27;, &#x27;Прямокутник&#x27;],
+      [IDM.ELLIPSE, &#x27;ellipse&#x27;, &#x27;Еліпс&#x27;], [IDM.LINEOO, &#x27;lineoo&#x27;, &#x27;Лінія з кружечками&#x27;], [IDM.CUBE, &#x27;cube&#x27;, &#x27;Каркас куба&#x27;],
+    ];
+    this.#objects = menu.addMenu(&quot;Об&#x27;єкти&quot;, tools.map(([id, , name]) =&gt; ({ id, text: name, action: () =&gt; this.#OnCommand(id) })),
+      () =&gt; this.#OnInitMenuPopup());
+    menu.addMenu(&#x27;Довідка&#x27;, [{ text: &#x27;Про програму&#x27;, action: () =&gt; alert(&#x27;Лабораторна робота №4\nКозловський Ілля, ІМ-54, варіант 15&#x27;) }]);
+    this.#toolbar = new MyToolbar(root.querySelector(&#x27;.toolbar&#x27;), (id) =&gt; this.#OnCommand(id));
+    for (const [id, icon, name] of tools) this.#toolbar.AddButton(id, ICONS[icon], name);
+  }
+
+  #OnCommand(id) {
+    switch (id) {
+      case IDM.POINT:   ED.Start(new PointShape());   break;
+      case IDM.LINE:    ED.Start(new LineShape());    break;
+      case IDM.RECT:    ED.Start(new RectShape());    break;
+      case IDM.ELLIPSE: ED.Start(new EllipseShape()); break;
+      case IDM.LINEOO:  ED.Start(new LineOOShape());  break;
+      case IDM.CUBE:    ED.Start(new CubeShape());    break;
+      default: return;
+    }
+    this.#currentType = id;
+    this.#toolbar.OnSelect(id);
+  }
+
+  #OnInitMenuPopup() {
+    for (const id of Object.values(IDM)) this.#objects.setChecked(id, id === this.#currentType);
+  }
+}
+
+new MainWindow(document.getElementById(&#x27;app&#x27;));
+</pre
+          >
+        </div>
+      </section>
+    </main>
+    <script src="../common/ui.js"></script>
+    <script src="../common/icons.js"></script>
+    <script src="../common/canvaswnd.js"></script>
+    <script src="../lab4/shape.js"></script>
+    <script src="../lab4/point_shape.js"></script>
+    <script src="../lab4/line_shape.js"></script>
+    <script src="../lab4/rect_shape.js"></script>
+    <script src="../lab4/ellipse_shape.js"></script>
+    <script src="../lab4/lineoo_shape.js"></script>
+    <script src="../lab4/cube_shape.js"></script>
+    <script src="../lab4/my_editor.js"></script>
+    <script src="../lab4/toolbar.js"></script>
+    <script src="../lab4/lab4.js"></script>
+  </body>
+</html>
